@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Reid — Cinematographer & Photographer</title>
+  <meta name="description" content="Atlas Reid is a director of photography and editorial photographer based between Los Angeles and Lisbon." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-frame">
+        <span class="loader-corner tl"></span>
+        <span class="loader-corner tr"></span>
+        <span class="loader-corner bl"></span>
+        <span class="loader-corner br"></span>
+        <div class="loader-content">
+          <span class="loader-mark">AR</span>
+          <span class="loader-meta">REEL 01 — TAKE 24</span>
+          <span class="loader-count" id="loaderCount">000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-mark">AR</span>
+        <span class="brand-name">Atlas Reid</span>
+        <span class="brand-role">— Director of Photography</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#index"><span>01</span> Index</a>
+        <a href="#film"><span>02</span> Film</a>
+        <a href="#photo"><span>03</span> Photography</a>
+        <a href="#studio"><span>04</span> Studio</a>
+        <a href="#contact"><span>05</span> Contact</a>
+      </nav>
+      <div class="nav-utility">
+        <span class="util-time" id="navTime">LA · 04:12</span>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <em>Menu</em>
+          <span class="nav-toggle-bars">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <!-- Placeholder reel: Blender's Sintel trailer (CC-licensed). Swap with client's MP4 URL. -->
+      <video
+        class="hero-video"
+        autoplay muted loop playsinline preload="auto"
+        poster="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=2400&q=85"
+      >
+        <source src="https://download.blender.org/durian/trailer/sintel_trailer-1080p.mp4" type="video/mp4" />
+      </video>
+      <img
+        src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=2400&q=85"
+        alt="Cinematic still"
+        class="hero-img fallback"
+      />
+      <div class="hero-vignette"></div>
+      <div class="hero-grain"></div>
+    </div>
+
+    <div class="hero-letterbox top"></div>
+    <div class="hero-letterbox bottom"></div>
+
+    <!-- Viewfinder focus brackets -->
+    <div class="viewfinder">
+      <span class="vf vf-tl"></span>
+      <span class="vf vf-tr"></span>
+      <span class="vf vf-bl"></span>
+      <span class="vf vf-br"></span>
+    </div>
+
+    <!-- Vertical side label -->
+    <div class="hero-side">
+      <span>Portfolio</span>
+      <span class="dot">·</span>
+      <span>Vol. 02</span>
+      <span class="dot">·</span>
+      <span>MMXXVI</span>
+    </div>
+
+    <div class="hero-overlay">
+      <div class="hero-corner tl">
+        <span class="tc-dot"></span>
+        <span>REC · 24.000 fps · ANAMORPHIC 2.39</span>
+      </div>
+      <div class="hero-center-top">
+        <span class="hct-line"></span>
+        <span class="hct-text" id="timecode">00:00:00:00</span>
+        <span class="hct-line"></span>
+      </div>
+      <div class="hero-corner tr">
+        <span>Scene 01 / 12</span>
+      </div>
+
+      <div class="hero-center">
+        <p class="hero-eyebrow"><span>—</span> Selected works · 2018&nbsp;—&nbsp;2026 <span>—</span></p>
+        <h1 class="hero-title">
+          <span class="line"><span>Making</span></span>
+          <span class="line"><span>the <em>invisible</em></span></span>
+          <span class="line"><span>visible.</span></span>
+        </h1>
+        <p class="hero-sub">
+          A cinematographer and photographer working between<br/>
+          Los Angeles, Lisbon, and wherever the light is best.
+        </p>
+      </div>
+
+      <div class="hero-corner bl">
+        <span class="bl-label">Currently in</span>
+        <span class="bl-loc">Los Angeles, CA</span>
+        <span class="bl-coord">34.0522° N · 118.2437° W</span>
+      </div>
+      <a href="#film" class="reel-badge" aria-label="Watch reel">
+        <svg viewBox="0 0 120 120" class="reel-badge-svg">
+          <defs>
+            <path id="reelCircle" d="M 60, 60 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
+          </defs>
+          <text>
+            <textPath href="#reelCircle">WATCH&nbsp;REEL · 2026 · ATLAS&nbsp;REID · WATCH&nbsp;REEL · 2026 · ATLAS&nbsp;REID · </textPath>
+          </text>
+        </svg>
+        <span class="reel-badge-core">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5v11l9-5.5z"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <section class="ticker">
+    <div class="ticker-track">
+      <span>Feature Films</span><i>✦</i>
+      <span>Commercials</span><i>✦</i>
+      <span>Music Videos</span><i>✦</i>
+      <span>Editorial</span><i>✦</i>
+      <span>Fashion</span><i>✦</i>
+      <span>Portraiture</span><i>✦</i>
+      <span>Documentary</span><i>✦</i>
+      <span>Feature Films</span><i>✦</i>
+      <span>Commercials</span><i>✦</i>
+      <span>Music Videos</span><i>✦</i>
+      <span>Editorial</span><i>✦</i>
+      <span>Fashion</span><i>✦</i>
+      <span>Portraiture</span><i>✦</i>
+      <span>Documentary</span><i>✦</i>
+    </div>
+  </section>
+
+  <!-- INDEX / SELECTED WORK -->
+  <section class="index" id="index">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-tag">— 01 / Selected Work</span>
+        <h2 class="sec-title">
+          Index, <em>2018 — 2026.</em>
+        </h2>
+        <p class="sec-lead">
+          A working list of films, commissions, and editorial assignments.
+          Hover for stills.
+        </p>
+      </div>
+
+      <div class="work-stats">
+        <div class="ws-cell"><span class="ws-num">09</span><span class="ws-label">Projects</span></div>
+        <div class="ws-cell"><span class="ws-num">12</span><span class="ws-label">Clients</span></div>
+        <div class="ws-cell"><span class="ws-num">04</span><span class="ws-label">Disciplines</span></div>
+        <div class="ws-cell"><span class="ws-num">'18 — '26</span><span class="ws-label">Years</span></div>
+      </div>
+
+      <ul class="work-list" id="workList">
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80" data-cat="cinema">
+          <span class="w-num">01</span>
+          <div class="w-body">
+            <span class="w-title">The Quiet Hours</span>
+            <span class="w-meta"><span class="w-dot"></span>Feature Film · A24 · Cinematography</span>
+          </div>
+          <span class="w-year">2026</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1400&q=80" data-cat="director">
+          <span class="w-num">02</span>
+          <div class="w-body">
+            <span class="w-title">Northbound</span>
+            <span class="w-meta"><span class="w-dot"></span>Short · Independent · Director / DP</span>
+          </div>
+          <span class="w-year">2025</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=80" data-cat="cinema">
+          <span class="w-num">03</span>
+          <div class="w-body">
+            <span class="w-title">Apple — Until Tomorrow</span>
+            <span class="w-meta"><span class="w-dot"></span>Commercial · TBWA / Apple · Cinematography</span>
+          </div>
+          <span class="w-year">2025</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1400&q=80" data-cat="photo">
+          <span class="w-num">04</span>
+          <div class="w-body">
+            <span class="w-title">Hermès — Equestre SS26</span>
+            <span class="w-meta"><span class="w-dot"></span>Editorial · Hermès · Photography</span>
+          </div>
+          <span class="w-year">2025</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1496715976403-7e36dc43f17b?auto=format&fit=crop&w=1400&q=80" data-cat="cinema">
+          <span class="w-num">05</span>
+          <div class="w-body">
+            <span class="w-title">Phoebe Bridgers — Crescent</span>
+            <span class="w-meta"><span class="w-dot"></span>Music Video · Saddest Factory · Cinematography</span>
+          </div>
+          <span class="w-year">2024</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80" data-cat="director">
+          <span class="w-num">06</span>
+          <div class="w-body">
+            <span class="w-title">Aesop — Tongariro</span>
+            <span class="w-meta"><span class="w-dot"></span>Brand Film · Aesop · Director / DP</span>
+          </div>
+          <span class="w-year">2024</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" data-cat="photo">
+          <span class="w-num">07</span>
+          <div class="w-body">
+            <span class="w-title">Vogue Italia — Lisbon, Summer</span>
+            <span class="w-meta"><span class="w-dot"></span>Editorial · Vogue Italia · Photography</span>
+          </div>
+          <span class="w-year">2024</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80" data-cat="cinema">
+          <span class="w-num">08</span>
+          <div class="w-body">
+            <span class="w-title">Patagonia — Stewards</span>
+            <span class="w-meta"><span class="w-dot"></span>Documentary · Patagonia · Cinematography</span>
+          </div>
+          <span class="w-year">2023</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="work-item" data-img="https://images.unsplash.com/photo-1488229297570-58520851e868?auto=format&fit=crop&w=1400&q=80" data-cat="director">
+          <span class="w-num">09</span>
+          <div class="w-body">
+            <span class="w-title">Hold Your Breath</span>
+            <span class="w-meta"><span class="w-dot"></span>Short · SXSW 2023 Official Selection · Director / DP</span>
+          </div>
+          <span class="w-year">2023</span>
+          <span class="w-arrow" aria-hidden="true">→</span>
+        </li>
+      </ul>
+
+      <div class="work-preview" id="workPreview">
+        <img src="" alt="" id="previewImg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM REEL -->
+  <section class="film" id="film">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-tag">— 02 / Motion</span>
+        <h2 class="sec-title">
+          Reel <em>— a moving picture.</em>
+        </h2>
+      </div>
+
+      <div class="film-feature">
+        <div class="feature-frame">
+          <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&w=2400&q=85" alt="Featured film still" />
+          <div class="feature-corners">
+            <span class="fc tl"></span><span class="fc tr"></span>
+            <span class="fc bl"></span><span class="fc br"></span>
+          </div>
+          <button class="play-btn" aria-label="Play reel">
+            <svg viewBox="0 0 32 32" fill="currentColor"><path d="M11 7l14 9-14 9z"/></svg>
+            <span>Play reel · 02:14</span>
+          </button>
+          <div class="feature-meta">
+            <span>2026 Director's Reel</span>
+            <span>Atlas Reid · Cinematography</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-grid">
+        <article class="film-card">
+          <div class="fc-image">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80" alt="" />
+            <span class="fc-corner tl"></span><span class="fc-corner tr"></span>
+            <span class="fc-corner bl"></span><span class="fc-corner br"></span>
+            <div class="fc-glass">
+              <div class="fc-glass-top">
+                <span class="fc-tag">Feature · 2026</span>
+                <span class="fc-runtime">02:14</span>
+              </div>
+              <h3>The Quiet Hours</h3>
+              <p>Anamorphic 2.39 · 35mm · Dir. Maya Linde</p>
+              <div class="fc-glass-cta">
+                <span>Watch trailer</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card">
+          <div class="fc-image">
+            <img src="https://images.unsplash.com/photo-1496715976403-7e36dc43f17b?auto=format&fit=crop&w=1400&q=80" alt="" />
+            <span class="fc-corner tl"></span><span class="fc-corner tr"></span>
+            <span class="fc-corner bl"></span><span class="fc-corner br"></span>
+            <div class="fc-glass">
+              <div class="fc-glass-top">
+                <span class="fc-tag">Music Video · 2024</span>
+                <span class="fc-runtime">03:42</span>
+              </div>
+              <h3>Crescent — Phoebe Bridgers</h3>
+              <p>1.85 · ARRI Alexa 35 · Saddest Factory</p>
+              <div class="fc-glass-cta">
+                <span>Watch film</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card">
+          <div class="fc-image">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=80" alt="" />
+            <span class="fc-corner tl"></span><span class="fc-corner tr"></span>
+            <span class="fc-corner bl"></span><span class="fc-corner br"></span>
+            <div class="fc-glass">
+              <div class="fc-glass-top">
+                <span class="fc-tag">Commercial · 2025</span>
+                <span class="fc-runtime">01:00</span>
+              </div>
+              <h3>Apple — Until Tomorrow</h3>
+              <p>2.39 · iPhone 16 Pro &amp; ARRI · TBWA</p>
+              <div class="fc-glass-cta">
+                <span>Watch spot</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card">
+          <div class="fc-image">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80" alt="" />
+            <span class="fc-corner tl"></span><span class="fc-corner tr"></span>
+            <span class="fc-corner bl"></span><span class="fc-corner br"></span>
+            <div class="fc-glass">
+              <div class="fc-glass-top">
+                <span class="fc-tag">Brand Film · 2024</span>
+                <span class="fc-runtime">04:28</span>
+              </div>
+              <h3>Aesop — Tongariro</h3>
+              <p>2.00 · 16mm · Shot on location, NZ</p>
+              <div class="fc-glass-cta">
+                <span>Watch film</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BREAK -->
+  <section class="quote-break">
+    <div class="container">
+      <p class="qb-kicker">— On the work</p>
+      <blockquote>
+        I am not interested in the <em>moment.</em><br/>
+        I am interested in the <em>second</em> before it.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- PHOTOGRAPHY (drag slider) -->
+  <section class="photo" id="photo">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-tag">— 03 / Stills</span>
+        <h2 class="sec-title">
+          Photography <em>— a single frame.</em>
+        </h2>
+        <p class="sec-lead">
+          Editorial, portraiture, and the in-between.<br/>
+          Drag, scroll, or use the arrows.
+        </p>
+      </div>
+    </div>
+
+    <!-- Controls bar -->
+    <div class="container photo-controls">
+      <div class="pc-left">
+        <span class="pc-counter"><span id="pcCurrent">01</span><span class="pc-slash">/</span><span id="pcTotal">08</span></span>
+        <span class="pc-divider"></span>
+        <span class="pc-title" id="pcTitle">Portrait, Lisbon</span>
+      </div>
+      <div class="pc-right">
+        <div class="pc-progress"><span id="pcProgress"></span></div>
+        <div class="pc-buttons">
+          <button class="pc-btn" id="pcPrev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="pc-btn" id="pcNext" aria-label="Next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-width slider -->
+    <div class="photo-slider" id="photoSlider">
+      <div class="ps-track" id="psTrack">
+
+        <figure class="ps-slide ps-portrait" data-title="Portrait, Lisbon" data-meta="Vogue Italia · 2024">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1400&q=85" alt="" />
+          <div class="ps-corner tl"></div><div class="ps-corner tr"></div>
+          <div class="ps-corner bl"></div><div class="ps-corner br"></div>
+          <figcaption>
+            <span class="ps-num">01</span>
+            <div class="ps-cap">
+              <h4>Portrait, Lisbon</h4>
+              <span>Vogue Italia · 2024</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ps-slide ps-wide" data-title="Studio, no. 4" data-meta="Personal · 2023">
+          <img src="https://images.unsplash.com/photo-1503525148566-ef5c2b9c93bd?auto=format&fit=crop&w=1400&q=85" alt="" />
+          <div class="ps-corner tl"></div><div class="ps-corner tr"></div>
+          <div class="ps-corner bl"></div><div class="ps-corner br"></div>
+          <figcaption>
+            <span class="ps-num">02</span>
+            <div class="ps-cap">
+              <h4>Studio, no. 4</h4>
+              <span>Personal · 2023</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ps-slide ps-tall" data-title="Equestre SS26" data-meta="Hermès · 2025">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1400&q=85" alt="" />
+          <div class="ps-corner tl"></div><div class="ps-corner tr"></div>
+          <div class="ps-corner bl"></div><div class="ps-corner br"></div>
+          <figcaption>
+            <span class="ps-num">03</span>
+            <div class="ps-cap">
+              <h4>Equestre SS26</h4>
+              <span>Hermès · 2025</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ps-slide ps-square" data-title="Coastline, dawn" data-meta="Patagonia · 2023">
+          <img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913?auto=format&fit=crop&w=1400&q=85" alt="" />
+          <div class="ps-corner tl"></div><div class="ps-corner tr"></div>
+          <div class="ps-corner bl"></div><div class="ps-corner br"></div>
+          <figcaption>
+            <span class="ps-num">04</span>
+            <div class="ps-cap">
+              <h4>Coastline, dawn</h4>
+              <span>Patagonia · 2023</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ps-slide ps-portrait" data-title="Held breath" data-meta="Personal · 2024">
+          <img src="https://images.unsplash.com/photo-1488229297570-58520851e868?auto=format&fit=crop&w=1400&q=85" alt="" />
+          <div class="ps-corner tl"></div><div class="ps-corner tr"></div>
+          <div class="ps-corner bl"></div><div class="ps-corner br"></div>
+          <figcaption>
+            <span class="ps-num">05</span>
+            <div class="ps-cap">
+              <h4>Held breath</h4>
+              <span>Personal · 2024</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ps-slide ps-wide" data-title="Hands, study" data-meta="Personal · 2023">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=85" alt="" />
+          <div class="ps-corner tl"></div><div class="ps-corner tr"></div>
+          <div class="ps-corner bl"></div><div class="ps-corner br"></div>
+          <figcaption>
+            <span class="ps-num">06</span>
+            <div class="ps-cap">
+              <h4>Hands, study</h4>
+              <span>Personal · 2023</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ps-slide ps-tall" data-title="North, late" data-meta="Aesop · 2024">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=85" alt="" />
+          <div class="ps-corner tl"></div><div class="ps-corner tr"></div>
+          <div class="ps-corner bl"></div><div class="ps-corner br"></div>
+          <figcaption>
+            <span class="ps-num">07</span>
+            <div class="ps-cap">
+              <h4>North, late</h4>
+              <span>Aesop · 2024</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ps-slide ps-portrait" data-title="A. in profile" data-meta="Editorial · 2025">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=85" alt="" />
+          <div class="ps-corner tl"></div><div class="ps-corner tr"></div>
+          <div class="ps-corner bl"></div><div class="ps-corner br"></div>
+          <figcaption>
+            <span class="ps-num">08</span>
+            <div class="ps-cap">
+              <h4>A. in profile</h4>
+              <span>Editorial · 2025</span>
+            </div>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+
+    <div class="container photo-bottom">
+      <span class="pb-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 5l-7 7 7 7M22 12H2"/></svg>
+        Drag · scroll · swipe
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M15 5l7 7-7 7M2 12h20"/></svg>
+      </span>
+      <a href="#" class="photo-more">
+        <span>View the full archive</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- STUDIO / ABOUT -->
+  <section class="studio" id="studio">
+    <div class="container studio-grid">
+      <div class="studio-media">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85" alt="Atlas Reid portrait" />
+        <div class="studio-tag">
+          <span>Portrait</span>
+          <span>Atlas Reid, 2025</span>
+        </div>
+      </div>
+
+      <div class="studio-content">
+        <span class="sec-tag">— 04 / Studio</span>
+        <h2 class="studio-title">
+          A small studio<br/>
+          working <em>slowly,</em><br/>
+          on purpose.
+        </h2>
+        <div class="studio-body">
+          <p>
+            Atlas Reid is a director of photography and editorial
+            photographer working between Los Angeles and Lisbon.
+            His work has appeared in <em>Vogue Italia, Hermès,
+            Aesop, Apple,</em> and at <em>SXSW</em> and <em>Telluride.</em>
+          </p>
+          <p>
+            The studio takes on a small number of projects each year — features,
+            commissions, and long-form personal work. Process matters as much
+            as the frame: pre-light, walk the location, slow the day down.
+          </p>
+        </div>
+
+        <div class="studio-details">
+          <div>
+            <span class="sd-label">Based</span>
+            <p>Los Angeles · Lisbon</p>
+          </div>
+          <div>
+            <span class="sd-label">Representation</span>
+            <p>Available worldwide<br/>Direct inquiries welcome</p>
+          </div>
+          <div>
+            <span class="sd-label">Formats</span>
+            <p>35mm · 16mm · ARRI Alexa 35<br/>Phase One IQ4</p>
+          </div>
+          <div>
+            <span class="sd-label">Recognition</span>
+            <p>SXSW Official Selection<br/>D&amp;AD Wood Pencil · 2024</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="clients">
+    <div class="container">
+      <div class="section-head small">
+        <span class="sec-tag">— Selected clients &amp; press</span>
+      </div>
+      <div class="client-wall">
+        <span>A24</span>
+        <span>Apple</span>
+        <span>Hermès</span>
+        <span>Vogue Italia</span>
+        <span>Aesop</span>
+        <span>Patagonia</span>
+        <span>Saddest Factory</span>
+        <span>Nike</span>
+        <span>SXSW</span>
+        <span>Telluride</span>
+        <span>D&amp;AD</span>
+        <span>The New York Times</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-grain"></div>
+    <div class="container contact-inner">
+      <span class="sec-tag light">— 05 / Begin a project</span>
+      <h2 class="contact-title">
+        Let's make<br/>
+        <em>something</em> together.
+      </h2>
+
+      <a href="mailto:your@email.com" class="contact-email">
+        <span>your@email.com</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <p class="contact-note">
+        For projects, press, or representation — write directly.<br/>
+        I read every message.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-mark">
+        <span class="fm-letter">A</span><span class="fm-letter">R</span>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h5>Index</h5>
+          <a href="#index">Selected Work</a>
+          <a href="#film">Film</a>
+          <a href="#photo">Photography</a>
+          <a href="#studio">Studio</a>
+        </div>
+        <div>
+          <h5>Elsewhere</h5>
+          <a href="#">Instagram</a>
+          <a href="#">Vimeo</a>
+          <a href="#">Behance</a>
+          <a href="#">LinkedIn</a>
+        </div>
+        <div>
+          <h5>Newsletter</h5>
+          <p>One letter, four times a year. New work, no noise.</p>
+          <form class="footer-newsletter">
+            <input type="email" placeholder="your@email.com" />
+            <button type="submit" aria-label="Subscribe">→</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Atlas Reid Studio</span>
+        <span>All works shown by permission of their respective owners.</span>
+        <span>v.2026.1</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
